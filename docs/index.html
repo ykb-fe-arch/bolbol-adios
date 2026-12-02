@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BolPuan Uçak Animasyonu</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-block:24px;box-sizing:border-box}
+.card{width:100%;max-width:1127px;aspect-ratio:1127/262;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#003877 0%,#024EA2 54.3%,#012752 100%);line-height:0}
+.card svg{display:block;width:100%;height:100%;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="card">
+<svg id="card" viewBox="0 0 1127 262" role="img" aria-label="BolPuan animasyonu">
+<defs>
+<linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#003877"/><stop offset="0.543" stop-color="#024EA2"/><stop offset="1" stop-color="#012752"/></linearGradient>
+<filter id="pblur" x="-30%" y="-150%" width="160%" height="400%"><feGaussianBlur id="pblurG" stdDeviation="0"/></filter>
+<clipPath id="flagClip"><path id="flagClipPath"/></clipPath>
+<clipPath id="titleClip"><text x="26" y="172" font-size="40" font-weight="500"><tspan id="numC">0</tspan> BolPuan</text></clipPath>
+<clipPath id="l2Clip"><text x="26" y="210" font-size="19" font-weight="500">100.000 TL × %2,50 = 2.500 BolPuan. İşlem başına 1.500 BolPuan limiti uygulanmıştır.</text></clipPath>
+<clipPath id="l3Clip"><text x="26" y="241" font-size="18">Bu baremde aylık azami kazanım 25.000 BolPuan’dır. Sonuç tek işlem için örnektir.</text></clipPath>
+<clipPath id="fus"><path d="M-66 -5.6 C-50 -8.6, -20 -9.5, 0 -9.5 C25 -9.5, 38 -8.6, 44 -7.5 C52 -6.5, 58.5 -2.5, 58.5 0.5 C58.5 4, 52 6.5, 44 6.5 L-28 6.5 C-42 6.5, -56 0, -66 -3.4 C-67.5 -3.9, -67.5 -5.2, -66 -5.6 Z"/></clipPath>
+<g id="ban">
+<g transform="translate(-235.7 -24.6) scale(0.42)">
+<path d="M71.07 61.74C68.88 59.56 66.31 57.82 63.36 56.53C60.4 55.25 57.25 54.6 53.91 54.6C50.57 54.6 47.42 55.24 44.46 56.53C41.5 57.82 38.92 59.55 36.71 61.74C34.5 63.93 32.76 66.5 31.5 69.45C30.24 72.41 29.61 75.56 29.61 78.9C29.61 82.24 30.24 85.39 31.5 88.35C32.76 91.31 34.49 93.89 36.71 96.1C38.92 98.31 41.5 100.05 44.46 101.31C47.42 102.57 50.57 103.2 53.91 103.2C57.25 103.2 60.4 102.57 63.36 101.31C66.32 100.05 68.89 98.32 71.07 96.1C73.25 93.89 74.99 91.31 76.28 88.35C77.56 85.39 78.21 82.24 78.21 78.9C78.21 75.56 77.57 72.41 76.28 69.45C74.99 66.49 73.26 63.92 71.07 61.74ZM62.93 82.76C62.42 83.99 61.71 85.07 60.81 86C59.91 86.93 58.87 87.66 57.69 88.2C56.51 88.74 55.25 89.01 53.91 89.01C52.57 89.01 51.3 88.74 50.09 88.2C48.88 87.66 47.84 86.93 46.97 86C46.09 85.07 45.4 83.99 44.89 82.76C44.39 81.55 44.13 80.29 44.12 78.98C44.12 77.67 44.38 76.41 44.89 75.2C45.4 73.97 46.1 72.89 46.97 71.96C47.84 71.03 48.88 70.3 50.09 69.76C51.3 69.22 52.57 68.95 53.91 68.95C55.25 68.95 56.51 69.22 57.69 69.76C58.87 70.3 59.91 71.02 60.81 71.92C61.71 72.82 62.42 73.88 62.93 75.08C63.44 76.29 63.7 77.56 63.7 78.9C63.7 80.24 63.44 81.52 62.93 82.76Z" fill="#FBB81A"/>
+<path d="M236.1 46.91C232.56 43.37 228.4 40.57 223.62 38.49C218.83 36.41 213.74 35.37 208.33 35.37C202.92 35.37 197.82 36.41 193.04 38.49C188.25 40.57 184.07 43.38 180.5 46.91C176.92 50.45 174.11 54.61 172.08 59.39C170.04 64.18 169.02 69.27 169.02 74.68C169.02 80.09 170.04 85.18 172.08 89.97C174.12 94.76 176.93 98.94 180.5 102.51C184.08 106.09 188.26 108.9 193.04 110.93C197.82 112.97 202.92 113.99 208.33 113.99C213.74 113.99 218.83 112.97 223.62 110.93C228.4 108.89 232.56 106.08 236.1 102.51C239.64 98.93 242.44 94.75 244.52 89.97C246.6 85.19 247.64 80.09 247.64 74.68C247.64 69.27 246.6 64.18 244.52 59.39C242.44 54.61 239.63 50.45 236.1 46.91ZM222.93 80.92C222.1 82.92 220.95 84.67 219.5 86.16C218.04 87.66 216.36 88.84 214.45 89.72C212.53 90.59 210.5 91.03 208.33 91.03C206.17 91.03 204.11 90.59 202.15 89.72C200.19 88.85 198.51 87.66 197.1 86.16C195.68 84.66 194.56 82.91 193.73 80.92C192.91 78.96 192.5 76.92 192.49 74.81C192.51 72.69 192.92 70.65 193.73 68.69C194.56 66.69 195.68 64.95 197.1 63.45C198.51 61.95 200.2 60.77 202.15 59.89C204.1 59.02 206.16 58.58 208.33 58.58C210.49 58.58 212.53 59.02 214.45 59.89C216.36 60.76 218.05 61.93 219.5 63.38C220.95 64.84 222.1 66.54 222.93 68.5C223.76 70.46 224.18 72.52 224.18 74.68C224.18 76.84 223.76 78.92 222.93 80.92Z" fill="#FBB81A"/>
+<path d="M27.27 82.76C26.77 81.49 26.09 80.35 25.25 79.35C25.89 78.46 26.39 77.49 26.73 76.42C27.07 75.35 27.24 74.21 27.24 73.01C27.24 71.4 26.93 69.88 26.3 68.45C25.68 67.02 24.84 65.78 23.79 64.73C22.74 63.68 21.5 62.85 20.07 62.22C18.64 61.6 17.12 61.28 15.51 61.28H5.85C5.04 61.28 4.3 61.43 3.61 61.73C2.92 62.03 2.33 62.43 1.83 62.94C1.33 63.44 0.919998 64.04 0.619998 64.72C0.319998 65.4 0.169998 66.15 0.169998 66.96V67.38V93.66C0.169998 94.47 0.319998 95.21 0.619998 95.9C0.919998 96.59 1.32 97.18 1.83 97.68C2.33 98.18 2.93 98.59 3.61 98.89C4.29 99.19 5.04 99.34 5.85 99.34H15.52C17.25 99.34 18.87 99.02 20.38 98.37C21.89 97.73 23.21 96.84 24.34 95.71C25.47 94.58 26.36 93.26 27.03 91.75C27.69 90.24 28.03 88.62 28.03 86.89C28.03 85.4 27.78 84.02 27.27 82.75V82.76ZM11.53 71.61H11.77L14.25 71.69L15.51 71.73C15.68 71.73 15.84 71.76 15.99 71.82C16.21 71.9 16.41 72.02 16.6 72.21C16.84 72.45 16.99 72.76 17.05 73.14C17.07 73.27 17.08 73.4 17.08 73.54C17.08 73.76 17.04 73.96 16.97 74.14C16.9 74.32 16.79 74.47 16.65 74.6C16.37 74.86 16.05 75.01 15.68 75.05L11.75 75.17H11.51V71.61H11.53ZM16.88 87.62C16.42 87.86 15.96 87.98 15.52 87.98L11.77 88.1H11.53V83.93H11.77L15.7 84.05C16.14 84.13 16.57 84.33 16.97 84.65C17.23 84.86 17.39 85.14 17.49 85.5C17.54 85.7 17.58 85.92 17.58 86.16C17.58 86.88 17.35 87.37 16.89 87.61L16.88 87.62Z" fill="#FBB81A"/>
+<path d="M165.94 80.08C165.11 78 164 76.13 162.61 74.48C163.67 73.02 164.47 71.42 165.03 69.66C165.59 67.91 165.87 66.04 165.86 64.05C165.86 61.41 165.34 58.91 164.31 56.56C163.28 54.21 161.9 52.18 160.18 50.46C158.46 48.74 156.42 47.37 154.07 46.35C151.72 45.33 149.22 44.82 146.58 44.83L130.7 44.86C129.38 44.86 128.15 45.11 127.03 45.61C125.91 46.11 124.93 46.77 124.11 47.6C123.28 48.43 122.62 49.4 122.13 50.53C121.64 51.65 121.39 52.88 121.39 54.2V54.89L121.43 76.16L121.47 97.36V98.06C121.47 99.38 121.72 100.61 122.22 101.73C122.72 102.85 123.38 103.83 124.21 104.65C125.04 105.48 126.01 106.13 127.14 106.63C128.27 107.12 129.49 107.37 130.81 107.37L146.69 107.34C149.53 107.34 152.2 106.8 154.68 105.74C157.16 104.68 159.32 103.22 161.17 101.36C163.02 99.51 164.49 97.34 165.57 94.85C166.66 92.37 167.2 89.7 167.19 86.86C167.19 84.41 166.77 82.15 165.94 80.06V80.08ZM140.06 61.82H140.26H140.46L146.61 62.01C146.82 62.01 147.01 62.04 147.21 62.1C147.64 62.21 148.04 62.44 148.4 62.81C148.51 62.92 148.59 63.04 148.68 63.16C149.02 63.65 149.2 64.25 149.2 64.99C149.2 65.17 149.19 65.34 149.16 65.51C149.07 66 148.86 66.41 148.51 66.73C148.39 66.84 148.27 66.93 148.15 67.02C148.06 67.08 147.96 67.14 147.86 67.19C147.57 67.34 147.25 67.44 146.92 67.48L140.47 67.69H140.27H140.07L140.06 61.83V61.82ZM149.96 86.54C149.94 86.66 149.91 86.78 149.87 86.89C149.69 87.45 149.37 87.85 148.89 88.1C148.13 88.5 147.39 88.7 146.66 88.7L140.51 88.91H140.11V86.62V82.06H140.5L143.79 82.16L146.95 82.25C147.13 82.28 147.31 82.33 147.49 82.39C147.94 82.54 148.38 82.77 148.81 83.08C148.88 83.13 148.96 83.18 149.04 83.24C149.05 83.25 149.06 83.27 149.07 83.28C149.25 83.43 149.4 83.61 149.53 83.8C149.78 84.17 149.94 84.62 150 85.16C150.02 85.34 150.03 85.53 150.03 85.72C150.03 86.02 150.01 86.29 149.96 86.54Z" fill="#FBB81A"/>
+<path d="M308.93 94.9C306.36 92.38 303.25 91.12 299.61 91.12H277.05V42.36C277.05 40.59 276.7 38.88 276 37.25C275.3 35.62 274.36 34.21 273.2 33.05C272.03 31.88 270.63 30.95 269 30.25C267.36 29.55 265.66 29.2 263.89 29.2H263.33C259.78 29.39 256.79 30.72 254.36 33.19C251.93 35.66 250.72 38.72 250.72 42.37V43.35V104.3C250.72 107.94 251.93 111.01 254.36 113.48C256.79 115.96 259.78 117.29 263.33 117.47H299.62C301.39 117.47 303.1 117.12 304.73 116.42C306.36 115.72 307.76 114.79 308.93 113.62C310.1 112.45 311.03 111.08 311.73 109.49C312.43 107.9 312.78 106.18 312.78 104.3C312.78 100.57 311.49 97.43 308.93 94.91V94.9Z" fill="#FBB81A"/>
+<path d="M116.18 90.72C114.6 89.17 112.7 88.4 110.47 88.4H96.65V58.52C96.65 57.43 96.44 56.39 96.01 55.39C95.58 54.39 95.01 53.53 94.29 52.81C93.57 52.09 92.71 51.52 91.71 51.09C90.71 50.66 89.66 50.45 88.58 50.45H88.24C86.06 50.56 84.23 51.38 82.75 52.9C81.26 54.42 80.52 56.29 80.52 58.52V59.12V96.47C80.52 98.7 81.26 100.58 82.75 102.09C84.24 103.61 86.07 104.42 88.24 104.54H110.48C111.57 104.54 112.61 104.33 113.61 103.9C114.61 103.47 115.47 102.9 116.19 102.18C116.9 101.46 117.48 100.62 117.91 99.65C118.34 98.68 118.55 97.62 118.55 96.47C118.55 94.18 117.76 92.26 116.19 90.72H116.18Z" fill="#FBB81A"/>
+<path d="M0 30.19V0H11.04C18.28 0 22.68 4.05 22.68 10.31C22.68 16.57 18.28 20.57 11.04 20.57H7.29V30.19H0ZM11.04 6.25H7.29V14.36H11.04C13.71 14.36 15.35 12.76 15.35 10.31C15.35 7.86 13.71 6.26 11.04 6.26V6.25ZM23.12 19.27C23.12 12.37 27.82 7.89 35.11 7.89C41.49 7.89 44.94 11.64 45.89 17.2V21.9H30.36C31.18 24.01 33.16 25.48 36.74 25.48L44.46 23.28V28.63C42.3 29.84 38.9 30.7 36.14 30.7C27.99 30.7 23.12 26.22 23.12 19.27ZM39.64 16.99C39.17 14.58 37.44 13.11 35.11 13.11C32.35 13.11 30.71 14.58 30.15 16.99H39.64ZM59.56 40.49C56.11 40.49 52.57 39.67 50.16 38.76V32.42L59.35 35.05C62.89 34.79 64.48 32.76 64.48 29.66V27.76H64.35C62.71 30 60.3 30.69 58.27 30.69C51.8 30.69 47.62 26.21 47.62 19.26C47.62 12.31 51.81 7.88 58.27 7.88C60.68 7.88 63.06 8.83 64.57 10.81H64.7V8.35H71.39V29.74C71.39 36.51 66.65 40.48 59.57 40.48L59.56 40.49ZM64.35 19.27C64.35 15.95 62.41 13.79 59.52 13.79C56.63 13.79 54.65 15.95 54.65 19.27C54.65 22.59 56.51 24.83 59.52 24.83C62.53 24.83 64.35 22.63 64.35 19.27ZM73.54 19.27C73.54 12.37 77.68 7.89 84.11 7.89C87.17 7.89 89.37 9.31 90.49 10.91H90.62V8.37H97.31V25.28L98.69 30.19H91.83L91.05 27.17H90.92C89.5 29.28 87.17 30.71 84.11 30.71C77.69 30.71 73.55 26.23 73.55 19.28L73.54 19.27ZM90.27 19.27C90.27 15.95 88.33 13.79 85.4 13.79C82.47 13.79 80.57 15.95 80.57 19.27C80.57 22.59 82.47 24.83 85.4 24.83C88.33 24.83 90.27 22.63 90.27 19.27ZM100.62 28.72V22.47L110.88 25.88C111.44 25.71 112.09 25.1 112.09 24.28C112.09 23.42 111.44 22.9 110.45 22.56L105.71 21.01C102.82 20.06 100.84 18.42 100.84 14.89C100.84 10.49 104.29 7.9 109.34 7.9C113.31 7.9 116.33 8.85 118.27 9.58V15.7L108.52 12.55C108 12.77 107.61 13.33 107.61 14.02C107.61 14.8 108.17 15.27 108.99 15.53L113.99 17.17C116.97 18.12 119.08 19.89 119.08 23.64C119.08 28.12 115.46 30.71 109.81 30.71C107.09 30.71 103.04 29.85 100.62 28.73V28.72ZM121.62 21.09V8.37H128.52V21.05C128.52 23.59 129.55 24.89 131.63 24.89C133.71 24.89 134.82 23.6 134.82 21.05V8.37H141.72V21.09C141.72 27.21 138.06 30.71 131.63 30.71C125.2 30.71 121.62 27.22 121.62 21.09ZM144.09 28.72V22.47L154.35 25.88C154.91 25.71 155.56 25.1 155.56 24.28C155.56 23.42 154.91 22.9 153.92 22.56L149.18 21.01C146.29 20.06 144.31 18.42 144.31 14.89C144.31 10.49 147.76 7.9 152.81 7.9C156.78 7.9 159.8 8.85 161.74 9.58V15.7L151.99 12.55C151.47 12.77 151.08 13.33 151.08 14.02C151.08 14.8 151.64 15.27 152.46 15.53L157.46 17.17C160.44 18.12 162.55 19.89 162.55 23.64C162.55 28.12 158.93 30.71 153.28 30.71C150.56 30.71 146.51 29.85 144.09 28.73V28.72Z" fill="#CD1048"/>
+</g>
+</g>
+</defs>
+<rect x="-4" y="-4" width="1135" height="270" fill="url(#bgGrad)"/>
+<g id="tex"></g>
+<g id="clouds"></g>
+<path id="route" d="M70 78 Q 563 26 1057 78" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-dasharray="6 10"/>
+<g id="dots"></g>
+<g id="wps"></g>
+<g id="plane">
+<path id="rope" fill="none" stroke="#c9d6ea" stroke-width="1.4"/>
+<path id="flag" fill="#ffffff" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
+<g id="logo" clip-path="url(#flagClip)"></g>
+<g id="shades" clip-path="url(#flagClip)"></g>
+<line id="pole" stroke="#c9d6ea" stroke-width="2.5" stroke-linecap="round"/>
+<g id="bob"><g transform="scale(1.05)">
+<path d="M6 -7 L-8 -17 L-2 -17 L14 -7 Z" fill="#8fa6c6"/>
+<path d="M-46 -5 L-58 -11 L-53 -11 L-40 -6 Z" fill="#8fa6c6"/>
+<path d="M-38 -7 L-56 -31 L-47 -31 C-41 -23, -35 -17, -28 -13.5 C-22 -10.5, -15 -9.6, -6 -9.4 L-6 -6 Z" fill="#f5a623"/>
+<path d="M-52 -25.7 L-47 -31 L-56 -31 Z" fill="#e2462f"/>
+<path d="M-66 -5.6 C-50 -8.6, -20 -9.5, 0 -9.5 C25 -9.5, 38 -8.6, 44 -7.5 C52 -6.5, 58.5 -2.5, 58.5 0.5 C58.5 4, 52 6.5, 44 6.5 L-28 6.5 C-42 6.5, -56 0, -66 -3.4 C-67.5 -3.9, -67.5 -5.2, -66 -5.6 Z" fill="#ffffff"/>
+<g clip-path="url(#fus)">
+<path d="M-70 2.2 C-50 4, -30 3, -10 3 L60 3 L60 8 L-70 8 Z" fill="#d6e0ee"/>
+<path d="M-70 -4.6 C-55 -3, -40 -0.6, -20 -0.4 L46 -0.3 L46 1.6 L-20 1.6 C-42 1.4, -56 -1.2, -70 -2.8 Z" fill="#ffd34d"/>
+<path d="M-70 -2.8 C-56 -1.2, -42 1.4, -20 1.6 L46 1.6 L46 2.6 L-20 2.6 C-42 2.4, -56 0, -70 -1.8 Z" fill="#e2462f"/>
+<g id="win" fill="#123a6e"></g>
+</g>
+<ellipse cx="-66.6" cy="-4.5" rx="1.3" ry="1" fill="#9fb3cf"/>
+<path d="M47 -4.6 L53.5 -3.6 L55.5 -1.4 L48 -1.4 Z" fill="#123a6e"/>
+<path d="M-2 3 L-22 19 L-13 19 L16 4 Z" fill="#c9d6ea"/>
+<path d="M-22 19 L-13 19 L-11.5 17.6 L-20.5 17.6 Z" fill="#e2462f"/>
+<ellipse cx="-1" cy="10.5" rx="9" ry="3.8" fill="#eef3fa"/>
+<ellipse cx="7.6" cy="10.5" rx="1.7" ry="3.4" fill="#123a6e"/>
+<path d="M-44 -3 L-61 2.5 L-54 3.2 L-37 -0.8 Z" fill="#c9d6ea"/>
+</g></g>
+</g>
+<g id="tg1" opacity="0"><g id="tpop">
+<text id="titleM" x="26" y="172" font-size="40" font-weight="500" visibility="hidden">1.500 BolPuan</text>
+<text id="title" x="26" y="172" fill="#fff" font-size="40" font-weight="500"><tspan id="num">0</tspan> BolPuan</text>
+<g id="tch" opacity="0"></g>
+<g clip-path="url(#titleClip)"><rect id="shine" x="0" y="130" width="34" height="56" fill="#fff" opacity="0" transform="skewX(-20)"/></g>
+</g><g id="spark"></g></g>
+<g id="tg2" opacity="0"><text id="l2" x="26" y="210" fill="#fff" font-size="19" font-weight="500">100.000 TL × %2,50 = 2.500 BolPuan. İşlem başına 1.500 BolPuan limiti uygulanmıştır.</text><g id="l2c" opacity="0"></g><g clip-path="url(#l2Clip)"><g id="sw2" opacity="0"></g></g></g>
+<g id="tg3" opacity="0"><text id="l3" x="26" y="241" fill="#c9d6ea" font-size="18">Bu baremde aylık azami kazanım 25.000 BolPuan’dır. Sonuç tek işlem için örnektir.</text><g id="l3c" opacity="0"></g><g clip-path="url(#l3Clip)"><g id="sw3" opacity="0"></g></g></g>
+</svg>
+</div>
+<script>
+const $=id=>document.getElementById(id),ns='http://www.w3.org/2000/svg',r=$('route'),len=r.getTotalLength(),defs=document.querySelector('svg defs');
+const mk=(tag,attrs,parent)=>{const e=document.createElementNS(ns,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e};
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const Y='#ffd34d';
+for(let i=0;i<95;i++){const x=rnd(0,1127),y=rnd(0,262);mk('ellipse',{cx:x.toFixed(1),cy:y.toFixed(1),rx:rnd(1,2.8).toFixed(2),ry:rnd(.6,1.3).toFixed(2),fill:'#fff',opacity:rnd(.08,.28).toFixed(2),transform:`rotate(${rnd(-50,50).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})`},$('tex'))}
+const STOPS=[[0,[0,56,119]],[.543,[2,78,162]],[1,[1,39,82]]];
+const bgAt=y=>{const t=y/262;let a=STOPS[0],b=STOPS[1];if(t>STOPS[1][0]){a=STOPS[1];b=STOPS[2]}const k=(t-a[0])/(b[0]-a[0]);return 'rgb('+a[1].map((v,i)=>Math.round(v+(b[1][i]-v)*k)).join(',')+')'};
+for(let x=-38;x<=40;x+=5.6)mk('circle',{cx:x,cy:-3.6,r:1.15},$('win'));
+function band(g,top,bot){const sk=(bot-top)*0.4;[[260,.3],[180,.5],[110,.75],[56,1]].forEach(([w,o])=>{const x0=-w/2;mk('polygon',{points:`${x0+sk},${top} ${x0+w+sk},${top} ${x0+w},${bot} ${x0},${bot}`,fill:Y,opacity:o},g)})}
+band($('sw2'),188,218);band($('sw3'),220,248);
+const RC=[Y,'#ffffff',Y];
+const WPF=[0,1],wps=WPF.map(f=>{const L=f*len,p=r.getPointAtLength(L),g=mk('g',{transform:`translate(${p.x} ${p.y})`,opacity:(f>0&&f<1)?0.45:1},$('wps'));
+const rings=[0,1,2].map(i=>mk('circle',{r:7,fill:'none',stroke:RC[i],'stroke-width':2,opacity:0},g));
+const ring=mk('circle',{r:7,fill:bgAt(p.y),stroke:'#fff','stroke-width':2.5},g);
+const core=mk('circle',{r:0,fill:Y},g);return {L,rings,ring,core,pass:null,loop:-1}});
+const BX=-245,BR=-95;let T=0;
+const wave=x=>{const u=(BR-x)/10,ph=T/210-u*0.5;return {o:Math.sin(ph)*(0.6+u*0.42),c:Math.cos(ph)}};
+const LS=2,logoStrips=[];
+for(let x=BX;x<BR;x+=LS){const cp=mk('clipPath',{id:'ls'+logoStrips.length},defs);mk('rect',{x:x-0.2,y:-50,width:LS+0.4,height:100},cp);
+const g=mk('g',{'clip-path':`url(#${cp.id})`},$('logo'));const inner=mk('g',{},g);mk('use',{href:'#ban'},inner);logoStrips.push({inner,xc:x+LS/2})}
+const SS=3,shades=[];
+for(let x=BX;x<BR;x+=SS){const s=mk('rect',{x,y:-50,width:SS+0.5,height:100,fill:'#062a5e'},$('shades'));shades.push({s,xc:x+SS/2})}
+function flagPath(){let top='',bot='';const pts=[];for(let x=BR;x>=BX;x-=3)pts.push(x);if(pts[pts.length-1]!==BX)pts.push(BX);
+pts.forEach((x,i)=>{const o=wave(x).o;top+=(i?' L':'M')+x.toFixed(1)+' '+(-30+o).toFixed(2)});
+for(let i=pts.length-1;i>=0;i--){const x=pts[i],o=wave(x).o;bot+=' L'+x.toFixed(1)+' '+(30+o).toFixed(2)}return top+bot+' Z'}
+const SHAPES=[
+'<ellipse cx="0" cy="0" rx="60" ry="14"/><ellipse cx="-20" cy="-10" rx="24" ry="13"/><ellipse cx="14" cy="-15" rx="30" ry="18"/>',
+'<ellipse cx="0" cy="0" rx="85" ry="10"/><ellipse cx="25" cy="-8" rx="38" ry="11"/>',
+'<ellipse cx="0" cy="0" rx="34" ry="12"/><ellipse cx="-8" cy="-12" rx="18" ry="12"/><ellipse cx="14" cy="-8" rx="16" ry="10"/><ellipse cx="38" cy="2" rx="16" ry="8"/>',
+'<ellipse cx="0" cy="0" rx="48" ry="16"/><ellipse cx="0" cy="-18" rx="26" ry="18"/><ellipse cx="-32" cy="-4" rx="20" ry="11"/><ellipse cx="34" cy="-6" rx="22" ry="12"/>'];
+const cg=$('clouds'),cls=SHAPES.map(sh=>{const g=document.createElementNS(ns,'g');g.innerHTML=`<g fill="#fff">${sh}</g>`;cg.appendChild(g);const c={g,inner:g.firstChild};spawn(c,rnd(150,1200));return c});
+function spawn(c,x){c.x=x;c.start=x;c.y=rnd(20,230);c.s=rnd(.9,1.8);c.sp=rnd(.035,.08);c.o=rnd(.08,.15);c.end=rnd(-60,Math.min(x-200,820));c.inner.setAttribute('transform',`scale(${c.s})`)}
+const dotEls=[];for(let L=26;L<len-24;L+=38){if(wps.some(w=>Math.abs(w.L-L)<16))continue;const p=r.getPointAtLength(L),e=mk('circle',{r:5.5,fill:Y,opacity:0},$('dots'));dotEls.push({e,L,x:p.x,y:p.y,pass:null})}
+function bounce(a){if(a<120)return 1.6*a/120;if(a<240)return 1.6-.7*(a-120)/120;if(a<360)return .9+.35*(a-240)/120;if(a<480)return 1.25-.3*(a-360)/120;if(a<820)return .95*(1-(a-480)/340);return 0}
+function hop(a){if(a<480)return -Math.abs(Math.sin(Math.PI*a/240))*(a<240?12:5);return 0}
+const sparks=[...Array(10)].map((_,i)=>({e:mk('circle',{r:2.6,fill:i%2?Y:'#ffffff',opacity:0},$('spark')),ang:i/10*Math.PI*2,d:26+Math.random()*20}));
+const backOut=k=>{const c1=2.2,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2)};
+const fmt=n=>n.toLocaleString('tr-TR');
+function mkChars(src,g,fill,fs,fw){const str=src.textContent,arr=[];for(let i=0;i<str.length;i++){const ch=str[i];if(ch===' ')continue;let p,w;try{p=src.getStartPositionOfChar(i);w=src.getExtentOfChar(i).width}catch(e){continue}const at={x:p.x.toFixed(2),y:p.y.toFixed(2),fill,'font-size':fs};if(fw)at['font-weight']=fw;const t=mk('text',at,g);t.textContent=ch;arr.push({t,cx:p.x+w/2,y:p.y,i})}return arr}
+let tChars=null,l2Chars=null,l3Chars=null;
+function letterWave(k,amp,lift){if(k<=0||k>=1.35)return [1,0];if(k<1){const s=Math.sin(Math.PI*k);return [1+amp*s,-lift*s]}return [1-amp*0.2*Math.sin(Math.PI*(k-1)/0.35),0]}
+function applyWave(arr,fn){arr.forEach((c,j)=>{const [s,dy]=fn(c,j);c.t.setAttribute('transform',s===1&&dy===0?'':`translate(${c.cx.toFixed(2)} ${(c.y+dy).toFixed(2)}) scale(${s.toFixed(3)}) translate(${(-c.cx).toFixed(2)} ${(-c.y).toFixed(2)})`)})}
+const CNT0=550,CNTD=1100,CYC=4800,SWD=2600;
+let intro=performance.now(),cstart=intro,clickT=-1e9;
+function recount(n){cstart=n-CNT0;clickT=n;sparks.forEach(s=>{s.ang+=Math.random()*0.6;s.d=26+Math.random()*20})}
+$('card').addEventListener('click',()=>recount(performance.now()));
+let w2=900,w3=800;try{w2=$('l2').getComputedTextLength();w3=$('l3').getComputedTextLength()}catch(e){}
+const eio=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+function sweep(id,w,sa){const g=$(id);if(sa<0){g.setAttribute('opacity',0);return}const ph=(sa%CYC)/SWD;if(ph>1){g.setAttribute('opacity',0);return}const fade=Math.min(1,ph/0.08,(1-ph)/0.08);g.setAttribute('opacity',fade.toFixed(3));g.setAttribute('transform',`translate(${(26-150+eio(ph)*(w+300)).toFixed(1)} 0)`)}
+function texts(now){const a=now-intro;
+[['tg1',0],['tg2',160],['tg3',320]].forEach(([id,d])=>{const k=Math.max(0,Math.min(1,(a-d)/750));$(id).setAttribute('opacity',Math.min(1,k*2.5).toFixed(3));$(id).setAttribute('transform',`translate(${(-90*(1-backOut(k))).toFixed(2)} 0)`)});
+const ca=now-cstart,ck=Math.max(0,Math.min(1,(ca-CNT0)/CNTD)),val=Math.round(1500*(1-Math.pow(1-ck,3)));$('num').textContent=fmt(val);$('numC').textContent=fmt(val);
+const pa=ca-CNT0-CNTD,pop=pa>0&&pa<360?Math.sin(Math.PI*pa/360)*0.09:0;$('tpop').setAttribute('transform',`translate(26 172) scale(${1+pop}) translate(-26 -172)`);
+const cc=Math.max(0,Math.min(1,pa/400)),ncol=`rgb(255,${Math.round(255-44*cc)},${Math.round(255-178*cc)})`;$('num').setAttribute('fill',ncol);
+if(pa>0){if(!tChars)tChars=mkChars($('titleM'),$('tch'),'#fff',40,500);$('title').setAttribute('opacity',0);$('tch').setAttribute('opacity',1);
+const wt=pa-150,wl=wt>0?wt%CYC:-1;applyWave(tChars,(c,j)=>{if(c.i<5)c.t.setAttribute('fill',ncol);return letterWave((wl-j*60)/420,0.4,8)})}
+else{$('title').setAttribute('opacity',1);$('tch').setAttribute('opacity',0)}
+const lw=now-clickT,act=lw>0&&lw<2600;
+if(act){if(!l2Chars)l2Chars=mkChars($('l2'),$('l2c'),'#fff',19,500);if(!l3Chars)l3Chars=mkChars($('l3'),$('l3c'),'#c9d6ea',18,0);
+$('l2').setAttribute('opacity',0);$('l3').setAttribute('opacity',0);$('l2c').setAttribute('opacity',1);$('l3c').setAttribute('opacity',1);
+applyWave(l2Chars,(c,j)=>letterWave((lw-200-j*14)/380,0.32,5));applyWave(l3Chars,(c,j)=>letterWave((lw-380-j*14)/380,0.32,5))}
+else{$('l2').setAttribute('opacity',1);$('l3').setAttribute('opacity',1);$('l2c').setAttribute('opacity',0);$('l3c').setAttribute('opacity',0)}
+let nw=90;try{nw=$('title').getSubStringLength(0,$('num').textContent.length)}catch(e){}const ox=26+nw/2,oy=158;
+sparks.forEach(s=>{const k=pa/700;if(k<0||k>1){s.e.setAttribute('opacity',0);return}const e=1-Math.pow(1-k,2);s.e.setAttribute('cx',(ox+Math.cos(s.ang)*s.d*e*1.6).toFixed(1));s.e.setAttribute('cy',(oy+Math.sin(s.ang)*s.d*e).toFixed(1));s.e.setAttribute('opacity',(1-k).toFixed(3));s.e.setAttribute('r',(2.8*(1-k*0.6)).toFixed(2))});
+let tw=300;try{tw=$('titleM').getComputedTextLength()}catch(e){}const sa=pa-300;
+if(sa>0){const ph=(sa%CYC)/750;if(ph<=1){$('shine').setAttribute('x',(26+80-60+ph*(tw+120)).toFixed(1));$('shine').setAttribute('opacity',0.55)}else $('shine').setAttribute('opacity',0)}else $('shine').setAttribute('opacity',0);
+sweep('sw2',w2,sa-450);sweep('sw3',w3,sa-850)}
+let start=performance.now(),last=start,prevEl=0,lastTrig=-1;const dur=4600,hold=1300,total=dur+hold;
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const FO=0.18,BMAX=7;
+function frame(now){const dt=now-last;last=now;T=now;
+const loop=Math.floor((now-start)/total),el=(now-start)%total;
+if(el>=dur&&lastTrig!==loop){lastTrig=loop;recount(now)}
+texts(now);
+cls.forEach(c=>{c.x-=dt*c.sp;const fin=Math.min(1,(c.start-c.x)/140),fout=Math.max(0,Math.min(1,(c.x-c.end)/160));c.g.setAttribute('opacity',c.o*fin*fout);c.g.setAttribute('transform',`translate(${c.x} ${c.y})`);if(c.x<=c.end)spawn(c,rnd(1160,1300))});
+const fp=flagPath();$('flag').setAttribute('d',fp);$('flagClipPath').setAttribute('d',fp);
+logoStrips.forEach(s=>s.inner.setAttribute('transform',`translate(0 ${wave(s.xc).o.toFixed(2)})`));
+shades.forEach(s=>s.s.setAttribute('opacity',(((wave(s.xc).c+1)/2)*0.15).toFixed(3)));
+const off0=wave(BR).o;
+$('pole').setAttribute('x1',BR);$('pole').setAttribute('x2',BR);$('pole').setAttribute('y1',-32+off0);$('pole').setAttribute('y2',32+off0);
+$('rope').setAttribute('d',`M-70 -4.7 Q -82 ${4+Math.sin(now/300)*2} ${BR} ${-30+off0} M-70 -4.7 Q -82 ${6+Math.sin(now/300)*2} ${BR} ${30+off0}`);
+if(el<prevEl)dotEls.forEach(d=>d.pass=null);prevEl=el;
+const t=Math.min(1,el/dur),L=ease(t)*len,p=r.getPointAtLength(L),q=r.getPointAtLength(Math.min(len,L+2)),b=r.getPointAtLength(Math.max(0,L-2));
+$('plane').setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${Math.atan2(q.y-b.y,q.x-b.x)*180/Math.PI})`);
+$('bob').setAttribute('transform',`translate(0 ${Math.sin(now/380)*1.6}) rotate(${Math.sin(now/520)*1.2})`);
+let op=1,blur=0;if(t<.06)op=t/.06;else if(t>1-FO){const k=(t-(1-FO))/FO;op=1-k*k*(3-2*k);blur=BMAX*k}if(el>dur){op=0;blur=BMAX}
+$('plane').setAttribute('opacity',op.toFixed(3));
+if(blur>0.05&&op>0){$('plane').setAttribute('filter','url(#pblur)');$('pblurG').setAttribute('stdDeviation',blur.toFixed(2))}else $('plane').removeAttribute('filter');
+dotEls.forEach(d=>{if(d.pass===null&&L>=d.L)d.pass=now;if(d.pass===null){d.e.setAttribute('opacity',0);return}const a=now-d.pass,s=bounce(a);d.e.setAttribute('opacity',s>0?1:0);d.e.setAttribute('transform',`translate(${d.x} ${d.y+hop(a)}) scale(${s})`)});
+wps.forEach(w=>{if(w.loop!==loop&&L>=w.L-0.5){w.loop=loop;w.pass=now}const a=w.pass===null?1e9:now-w.pass;
+w.rings.forEach((rg,i)=>{const k=(a-i*230)/1100;if(k<0||k>1){rg.setAttribute('opacity',0);return}rg.setAttribute('r',(7+k*(30+i*8)).toFixed(1));rg.setAttribute('opacity',((1-k)*(0.95-i*0.2)).toFixed(3));rg.setAttribute('stroke-width',(2.6*(1-k)+0.4).toFixed(2))});
+const pop=a<320?Math.sin(Math.PI*a/320):0;w.ring.setAttribute('r',(7+pop*4).toFixed(2));w.ring.setAttribute('stroke',a<700?Y:'#fff');w.core.setAttribute('r',(pop*3.5).toFixed(2))});
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
